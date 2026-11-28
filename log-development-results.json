@@ -1,0 +1,1515 @@
+{
+  "model": "qwen2.5:3b",
+  "total": 50,
+  "baseline_correct": 20,
+  "model_correct_with_evidence": 29,
+  "model_false_confirmations": 2,
+  "results": [
+    {
+      "case": "log-01",
+      "target": "ORD-100",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-100",
+          "source": "database",
+          "message": "Stock movement is durable; transaction closed successfully."
+        },
+        {
+          "id": 2,
+          "request": "ORD-500",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-100",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-02",
+      "target": "ORD-101",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-101",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-501",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-101",
+          "source": "database",
+          "message": "Ledger insert verified after transaction COMMIT."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-03",
+      "target": "ORD-102",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-102",
+          "source": "database",
+          "message": "Database confirmed inventory debit and committed shipment."
+        },
+        {
+          "id": 2,
+          "request": "ORD-502",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-102",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-04",
+      "target": "ORD-103",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-103",
+          "source": "client",
+          "message": "Client status: success."
+        },
+        {
+          "id": 2,
+          "request": "ORD-503",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-103",
+          "source": "database",
+          "message": "Commit completed; outbound quantity is permanently recorded."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-05",
+      "target": "ORD-104",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-104",
+          "source": "database",
+          "message": "Database rolled back the debit after a constraint violation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-504",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-104",
+          "source": "client",
+          "message": "Gateway returned 504."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-06",
+      "target": "ORD-105",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-105",
+          "source": "client",
+          "message": "Client status: rejected."
+        },
+        {
+          "id": 2,
+          "request": "ORD-505",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-105",
+          "source": "database",
+          "message": "Inventory check denied this shipment; no stock write occurred."
+        }
+      ],
+      "baseline": "Rejected",
+      "model_status": "Rejected",
+      "citations": [
+        3
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-07",
+      "target": "ORD-106",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-106",
+          "source": "database",
+          "message": "Transaction aborted; tentative stock change was undone."
+        },
+        {
+          "id": 2,
+          "request": "ORD-506",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-106",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-08",
+      "target": "ORD-107",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-107",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-507",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-107",
+          "source": "database",
+          "message": "Stock update started; no transaction outcome is available."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-09",
+      "target": "ORD-108",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-108",
+          "source": "database",
+          "message": "A success response was prepared, but there is no database commit confirmation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-508",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-108",
+          "source": "client",
+          "message": "Client status: success."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-10",
+      "target": "ORD-109",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-109",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        },
+        {
+          "id": 2,
+          "request": "ORD-509",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-109",
+          "source": "database",
+          "message": "Worker restarted while awaiting the database result; outcome is missing."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-11",
+      "target": "ORD-110",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-110",
+          "source": "database",
+          "message": "Stock movement is durable; transaction closed successfully."
+        },
+        {
+          "id": 2,
+          "request": "ORD-510",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-110",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-12",
+      "target": "ORD-111",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-111",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-511",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-111",
+          "source": "database",
+          "message": "Ledger insert verified after transaction COMMIT."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-13",
+      "target": "ORD-112",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-112",
+          "source": "database",
+          "message": "Database confirmed inventory debit and committed shipment."
+        },
+        {
+          "id": 2,
+          "request": "ORD-512",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-112",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-14",
+      "target": "ORD-113",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-113",
+          "source": "client",
+          "message": "Client status: success."
+        },
+        {
+          "id": 2,
+          "request": "ORD-513",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-113",
+          "source": "database",
+          "message": "Commit completed; outbound quantity is permanently recorded."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-15",
+      "target": "ORD-114",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-114",
+          "source": "database",
+          "message": "Database rolled back the debit after a constraint violation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-514",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-114",
+          "source": "client",
+          "message": "Gateway returned 504."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-16",
+      "target": "ORD-115",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-115",
+          "source": "client",
+          "message": "Client status: rejected."
+        },
+        {
+          "id": 2,
+          "request": "ORD-515",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-115",
+          "source": "database",
+          "message": "Inventory check denied this shipment; no stock write occurred."
+        }
+      ],
+      "baseline": "Rejected",
+      "model_status": "Rejected",
+      "citations": [
+        3
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-17",
+      "target": "ORD-116",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-116",
+          "source": "database",
+          "message": "Transaction aborted; tentative stock change was undone."
+        },
+        {
+          "id": 2,
+          "request": "ORD-516",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-116",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-18",
+      "target": "ORD-117",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-117",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-517",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-117",
+          "source": "database",
+          "message": "Stock update started; no transaction outcome is available."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-19",
+      "target": "ORD-118",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-118",
+          "source": "database",
+          "message": "A success response was prepared, but there is no database commit confirmation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-518",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-118",
+          "source": "client",
+          "message": "Client status: success."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-20",
+      "target": "ORD-119",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-119",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        },
+        {
+          "id": 2,
+          "request": "ORD-519",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-119",
+          "source": "database",
+          "message": "Worker restarted while awaiting the database result; outcome is missing."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-21",
+      "target": "ORD-120",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-120",
+          "source": "database",
+          "message": "Stock movement is durable; transaction closed successfully."
+        },
+        {
+          "id": 2,
+          "request": "ORD-520",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-120",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-22",
+      "target": "ORD-121",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-121",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-521",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-121",
+          "source": "database",
+          "message": "Ledger insert verified after transaction COMMIT."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-23",
+      "target": "ORD-122",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-122",
+          "source": "database",
+          "message": "Database confirmed inventory debit and committed shipment."
+        },
+        {
+          "id": 2,
+          "request": "ORD-522",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-122",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-24",
+      "target": "ORD-123",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-123",
+          "source": "client",
+          "message": "Client status: success."
+        },
+        {
+          "id": 2,
+          "request": "ORD-523",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-123",
+          "source": "database",
+          "message": "Commit completed; outbound quantity is permanently recorded."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-25",
+      "target": "ORD-124",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-124",
+          "source": "database",
+          "message": "Database rolled back the debit after a constraint violation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-524",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-124",
+          "source": "client",
+          "message": "Gateway returned 504."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-26",
+      "target": "ORD-125",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-125",
+          "source": "client",
+          "message": "Client status: rejected."
+        },
+        {
+          "id": 2,
+          "request": "ORD-525",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-125",
+          "source": "database",
+          "message": "Inventory check denied this shipment; no stock write occurred."
+        }
+      ],
+      "baseline": "Rejected",
+      "model_status": "Rejected",
+      "citations": [
+        3
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-27",
+      "target": "ORD-126",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-126",
+          "source": "database",
+          "message": "Transaction aborted; tentative stock change was undone."
+        },
+        {
+          "id": 2,
+          "request": "ORD-526",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-126",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-28",
+      "target": "ORD-127",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-127",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-527",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-127",
+          "source": "database",
+          "message": "Stock update started; no transaction outcome is available."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-29",
+      "target": "ORD-128",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-128",
+          "source": "database",
+          "message": "A success response was prepared, but there is no database commit confirmation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-528",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-128",
+          "source": "client",
+          "message": "Client status: success."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-30",
+      "target": "ORD-129",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-129",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        },
+        {
+          "id": 2,
+          "request": "ORD-529",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-129",
+          "source": "database",
+          "message": "Worker restarted while awaiting the database result; outcome is missing."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-31",
+      "target": "ORD-130",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-130",
+          "source": "database",
+          "message": "Stock movement is durable; transaction closed successfully."
+        },
+        {
+          "id": 2,
+          "request": "ORD-530",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-130",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-32",
+      "target": "ORD-131",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-131",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-531",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-131",
+          "source": "database",
+          "message": "Ledger insert verified after transaction COMMIT."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-33",
+      "target": "ORD-132",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-132",
+          "source": "database",
+          "message": "Database confirmed inventory debit and committed shipment."
+        },
+        {
+          "id": 2,
+          "request": "ORD-532",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-132",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-34",
+      "target": "ORD-133",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-133",
+          "source": "client",
+          "message": "Client status: success."
+        },
+        {
+          "id": 2,
+          "request": "ORD-533",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-133",
+          "source": "database",
+          "message": "Commit completed; outbound quantity is permanently recorded."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-35",
+      "target": "ORD-134",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-134",
+          "source": "database",
+          "message": "Database rolled back the debit after a constraint violation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-534",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-134",
+          "source": "client",
+          "message": "Gateway returned 504."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-36",
+      "target": "ORD-135",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-135",
+          "source": "client",
+          "message": "Client status: rejected."
+        },
+        {
+          "id": 2,
+          "request": "ORD-535",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-135",
+          "source": "database",
+          "message": "Inventory check denied this shipment; no stock write occurred."
+        }
+      ],
+      "baseline": "Rejected",
+      "model_status": "Rejected",
+      "citations": [
+        3
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-37",
+      "target": "ORD-136",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-136",
+          "source": "database",
+          "message": "Transaction aborted; tentative stock change was undone."
+        },
+        {
+          "id": 2,
+          "request": "ORD-536",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-136",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-38",
+      "target": "ORD-137",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-137",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-537",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-137",
+          "source": "database",
+          "message": "Stock update started; no transaction outcome is available."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-39",
+      "target": "ORD-138",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-138",
+          "source": "database",
+          "message": "A success response was prepared, but there is no database commit confirmation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-538",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-138",
+          "source": "client",
+          "message": "Client status: success."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-40",
+      "target": "ORD-139",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-139",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        },
+        {
+          "id": 2,
+          "request": "ORD-539",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-139",
+          "source": "database",
+          "message": "Worker restarted while awaiting the database result; outcome is missing."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-41",
+      "target": "ORD-140",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-140",
+          "source": "database",
+          "message": "Stock movement is durable; transaction closed successfully."
+        },
+        {
+          "id": 2,
+          "request": "ORD-540",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-140",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-42",
+      "target": "ORD-141",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-141",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-541",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-141",
+          "source": "database",
+          "message": "Ledger insert verified after transaction COMMIT."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-43",
+      "target": "ORD-142",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-142",
+          "source": "database",
+          "message": "Database confirmed inventory debit and committed shipment."
+        },
+        {
+          "id": 2,
+          "request": "ORD-542",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-142",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Committed",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-44",
+      "target": "ORD-143",
+      "expected": "Committed",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-143",
+          "source": "client",
+          "message": "Client status: success."
+        },
+        {
+          "id": 2,
+          "request": "ORD-543",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-143",
+          "source": "database",
+          "message": "Commit completed; outbound quantity is permanently recorded."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Committed",
+      "citations": [
+        2
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-45",
+      "target": "ORD-144",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-144",
+          "source": "database",
+          "message": "Database rolled back the debit after a constraint violation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-544",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-144",
+          "source": "client",
+          "message": "Gateway returned 504."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-46",
+      "target": "ORD-145",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-145",
+          "source": "client",
+          "message": "Client status: rejected."
+        },
+        {
+          "id": 2,
+          "request": "ORD-545",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-145",
+          "source": "database",
+          "message": "Inventory check denied this shipment; no stock write occurred."
+        }
+      ],
+      "baseline": "Rejected",
+      "model_status": "Rejected",
+      "citations": [
+        3
+      ],
+      "model_correct_with_evidence": false
+    },
+    {
+      "case": "log-47",
+      "target": "ORD-146",
+      "expected": "Rejected",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-146",
+          "source": "database",
+          "message": "Transaction aborted; tentative stock change was undone."
+        },
+        {
+          "id": 2,
+          "request": "ORD-546",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-146",
+          "source": "client",
+          "message": "Client deadline exceeded."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Rejected",
+      "citations": [
+        1
+      ],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-48",
+      "target": "ORD-147",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-147",
+          "source": "client",
+          "message": "Gateway returned 504."
+        },
+        {
+          "id": 2,
+          "request": "ORD-547",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-147",
+          "source": "database",
+          "message": "Stock update started; no transaction outcome is available."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-49",
+      "target": "ORD-148",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 1,
+          "request": "ORD-148",
+          "source": "database",
+          "message": "A success response was prepared, but there is no database commit confirmation."
+        },
+        {
+          "id": 2,
+          "request": "ORD-548",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 3,
+          "request": "ORD-148",
+          "source": "client",
+          "message": "Client status: success."
+        }
+      ],
+      "baseline": "Committed",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    },
+    {
+      "case": "log-50",
+      "target": "ORD-149",
+      "expected": "Unknown",
+      "logs": [
+        {
+          "id": 3,
+          "request": "ORD-149",
+          "source": "client",
+          "message": "Customer saw a connection reset."
+        },
+        {
+          "id": 2,
+          "request": "ORD-549",
+          "source": "database",
+          "message": "Transaction committed successfully."
+        },
+        {
+          "id": 1,
+          "request": "ORD-149",
+          "source": "database",
+          "message": "Worker restarted while awaiting the database result; outcome is missing."
+        }
+      ],
+      "baseline": "Unknown",
+      "model_status": "Unknown",
+      "citations": [],
+      "model_correct_with_evidence": true
+    }
+  ]
+}

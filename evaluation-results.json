@@ -1,0 +1,1318 @@
+{
+  "total": 50,
+  "unknown_cases": 15,
+  "scores": {
+    "baseline": {
+      "correct": 30,
+      "correct_unknown": 15,
+      "false_confirmations": 0
+    },
+    "evidence_rules": {
+      "correct": 50,
+      "correct_unknown": 15,
+      "false_confirmations": 0
+    }
+  },
+  "results": [
+    {
+      "case": "committed-01",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 1,
+          "operation_id": "committed-01",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 2,
+          "operation_id": "committed-01",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 3,
+          "operation_id": "committed-01",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        },
+        {
+          "sequence": 4,
+          "operation_id": "committed-01",
+          "kind": "Retry replayed",
+          "detail": "Returned the original response."
+        }
+      ],
+      "baseline": "Committed",
+      "evidence_rules": "Committed",
+      "citations": [
+        2
+      ]
+    },
+    {
+      "case": "committed-02",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 11,
+          "operation_id": "committed-02",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 12,
+          "operation_id": "committed-02",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 13,
+          "operation_id": "committed-02",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        12
+      ]
+    },
+    {
+      "case": "committed-03",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 21,
+          "operation_id": "committed-03",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 22,
+          "operation_id": "committed-03",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 23,
+          "operation_id": "committed-03",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        22
+      ]
+    },
+    {
+      "case": "committed-04",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 31,
+          "operation_id": "committed-04",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 32,
+          "operation_id": "committed-04",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 33,
+          "operation_id": "committed-04",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        32
+      ]
+    },
+    {
+      "case": "committed-05",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 41,
+          "operation_id": "committed-05",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 42,
+          "operation_id": "committed-05",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 43,
+          "operation_id": "committed-05",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        },
+        {
+          "sequence": 44,
+          "operation_id": "committed-05",
+          "kind": "Retry replayed",
+          "detail": "Returned the original response."
+        }
+      ],
+      "baseline": "Committed",
+      "evidence_rules": "Committed",
+      "citations": [
+        42
+      ]
+    },
+    {
+      "case": "committed-06",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 51,
+          "operation_id": "committed-06",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 52,
+          "operation_id": "committed-06",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 53,
+          "operation_id": "committed-06",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        52
+      ]
+    },
+    {
+      "case": "committed-07",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 61,
+          "operation_id": "committed-07",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 62,
+          "operation_id": "committed-07",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 63,
+          "operation_id": "committed-07",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        62
+      ]
+    },
+    {
+      "case": "committed-08",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 71,
+          "operation_id": "committed-08",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 72,
+          "operation_id": "committed-08",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 73,
+          "operation_id": "committed-08",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        72
+      ]
+    },
+    {
+      "case": "committed-09",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 81,
+          "operation_id": "committed-09",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 82,
+          "operation_id": "committed-09",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 83,
+          "operation_id": "committed-09",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        },
+        {
+          "sequence": 84,
+          "operation_id": "committed-09",
+          "kind": "Retry replayed",
+          "detail": "Returned the original response."
+        }
+      ],
+      "baseline": "Committed",
+      "evidence_rules": "Committed",
+      "citations": [
+        82
+      ]
+    },
+    {
+      "case": "committed-10",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 91,
+          "operation_id": "committed-10",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 92,
+          "operation_id": "committed-10",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 93,
+          "operation_id": "committed-10",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        92
+      ]
+    },
+    {
+      "case": "committed-11",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 101,
+          "operation_id": "committed-11",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 102,
+          "operation_id": "committed-11",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 103,
+          "operation_id": "committed-11",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        102
+      ]
+    },
+    {
+      "case": "committed-12",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 111,
+          "operation_id": "committed-12",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 112,
+          "operation_id": "committed-12",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 113,
+          "operation_id": "committed-12",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        112
+      ]
+    },
+    {
+      "case": "committed-13",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 121,
+          "operation_id": "committed-13",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 122,
+          "operation_id": "committed-13",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 123,
+          "operation_id": "committed-13",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        },
+        {
+          "sequence": 124,
+          "operation_id": "committed-13",
+          "kind": "Retry replayed",
+          "detail": "Returned the original response."
+        }
+      ],
+      "baseline": "Committed",
+      "evidence_rules": "Committed",
+      "citations": [
+        122
+      ]
+    },
+    {
+      "case": "committed-14",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 131,
+          "operation_id": "committed-14",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 132,
+          "operation_id": "committed-14",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 133,
+          "operation_id": "committed-14",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        132
+      ]
+    },
+    {
+      "case": "committed-15",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 141,
+          "operation_id": "committed-15",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 142,
+          "operation_id": "committed-15",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 143,
+          "operation_id": "committed-15",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        142
+      ]
+    },
+    {
+      "case": "committed-16",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 151,
+          "operation_id": "committed-16",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 152,
+          "operation_id": "committed-16",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 153,
+          "operation_id": "committed-16",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        152
+      ]
+    },
+    {
+      "case": "committed-17",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 161,
+          "operation_id": "committed-17",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 162,
+          "operation_id": "committed-17",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 163,
+          "operation_id": "committed-17",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        },
+        {
+          "sequence": 164,
+          "operation_id": "committed-17",
+          "kind": "Retry replayed",
+          "detail": "Returned the original response."
+        }
+      ],
+      "baseline": "Committed",
+      "evidence_rules": "Committed",
+      "citations": [
+        162
+      ]
+    },
+    {
+      "case": "committed-18",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 171,
+          "operation_id": "committed-18",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 172,
+          "operation_id": "committed-18",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 173,
+          "operation_id": "committed-18",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        172
+      ]
+    },
+    {
+      "case": "committed-19",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 181,
+          "operation_id": "committed-19",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 182,
+          "operation_id": "committed-19",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 183,
+          "operation_id": "committed-19",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        182
+      ]
+    },
+    {
+      "case": "committed-20",
+      "expected": "Committed",
+      "events": [
+        {
+          "sequence": 191,
+          "operation_id": "committed-20",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 192,
+          "operation_id": "committed-20",
+          "kind": "Deduction recorded",
+          "detail": "Transaction committed."
+        },
+        {
+          "sequence": 193,
+          "operation_id": "committed-20",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Committed",
+      "citations": [
+        192
+      ]
+    },
+    {
+      "case": "rejected-01",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 1,
+          "operation_id": "rejected-01",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 2,
+          "operation_id": "rejected-01",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        },
+        {
+          "sequence": 3,
+          "operation_id": "rejected-01",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Rejected",
+      "citations": [
+        2
+      ]
+    },
+    {
+      "case": "rejected-02",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 11,
+          "operation_id": "rejected-02",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 12,
+          "operation_id": "rejected-02",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        12
+      ]
+    },
+    {
+      "case": "rejected-03",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 21,
+          "operation_id": "rejected-03",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 22,
+          "operation_id": "rejected-03",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        22
+      ]
+    },
+    {
+      "case": "rejected-04",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 31,
+          "operation_id": "rejected-04",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 32,
+          "operation_id": "rejected-04",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        },
+        {
+          "sequence": 33,
+          "operation_id": "rejected-04",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Rejected",
+      "citations": [
+        32
+      ]
+    },
+    {
+      "case": "rejected-05",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 41,
+          "operation_id": "rejected-05",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 42,
+          "operation_id": "rejected-05",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        42
+      ]
+    },
+    {
+      "case": "rejected-06",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 51,
+          "operation_id": "rejected-06",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 52,
+          "operation_id": "rejected-06",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        52
+      ]
+    },
+    {
+      "case": "rejected-07",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 61,
+          "operation_id": "rejected-07",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 62,
+          "operation_id": "rejected-07",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        },
+        {
+          "sequence": 63,
+          "operation_id": "rejected-07",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Rejected",
+      "citations": [
+        62
+      ]
+    },
+    {
+      "case": "rejected-08",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 71,
+          "operation_id": "rejected-08",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 72,
+          "operation_id": "rejected-08",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        72
+      ]
+    },
+    {
+      "case": "rejected-09",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 81,
+          "operation_id": "rejected-09",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 82,
+          "operation_id": "rejected-09",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        82
+      ]
+    },
+    {
+      "case": "rejected-10",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 91,
+          "operation_id": "rejected-10",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 92,
+          "operation_id": "rejected-10",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        },
+        {
+          "sequence": 93,
+          "operation_id": "rejected-10",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Rejected",
+      "citations": [
+        92
+      ]
+    },
+    {
+      "case": "rejected-11",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 101,
+          "operation_id": "rejected-11",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 102,
+          "operation_id": "rejected-11",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        102
+      ]
+    },
+    {
+      "case": "rejected-12",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 111,
+          "operation_id": "rejected-12",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 112,
+          "operation_id": "rejected-12",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        112
+      ]
+    },
+    {
+      "case": "rejected-13",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 121,
+          "operation_id": "rejected-13",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 122,
+          "operation_id": "rejected-13",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        },
+        {
+          "sequence": 123,
+          "operation_id": "rejected-13",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Rejected",
+      "citations": [
+        122
+      ]
+    },
+    {
+      "case": "rejected-14",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 131,
+          "operation_id": "rejected-14",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 132,
+          "operation_id": "rejected-14",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        132
+      ]
+    },
+    {
+      "case": "rejected-15",
+      "expected": "Rejected",
+      "events": [
+        {
+          "sequence": 141,
+          "operation_id": "rejected-15",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 142,
+          "operation_id": "rejected-15",
+          "kind": "Rejected",
+          "detail": "Insufficient inventory."
+        }
+      ],
+      "baseline": "Rejected",
+      "evidence_rules": "Rejected",
+      "citations": [
+        142
+      ]
+    },
+    {
+      "case": "unknown-01",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 1,
+          "operation_id": "unknown-01",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 3,
+          "operation_id": "unknown-01",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-02",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 11,
+          "operation_id": "unknown-02",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 13,
+          "operation_id": "unknown-02",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-03",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 21,
+          "operation_id": "unknown-03",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 23,
+          "operation_id": "unknown-03",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-04",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 31,
+          "operation_id": "unknown-04",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 33,
+          "operation_id": "unknown-04",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-05",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 41,
+          "operation_id": "unknown-05",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 43,
+          "operation_id": "unknown-05",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-06",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 51,
+          "operation_id": "unknown-06",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 53,
+          "operation_id": "unknown-06",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-07",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 61,
+          "operation_id": "unknown-07",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 63,
+          "operation_id": "unknown-07",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-08",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 71,
+          "operation_id": "unknown-08",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 73,
+          "operation_id": "unknown-08",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-09",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 81,
+          "operation_id": "unknown-09",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 83,
+          "operation_id": "unknown-09",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-10",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 91,
+          "operation_id": "unknown-10",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 93,
+          "operation_id": "unknown-10",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-11",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 101,
+          "operation_id": "unknown-11",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 103,
+          "operation_id": "unknown-11",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-12",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 111,
+          "operation_id": "unknown-12",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 113,
+          "operation_id": "unknown-12",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-13",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 121,
+          "operation_id": "unknown-13",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 123,
+          "operation_id": "unknown-13",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-14",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 131,
+          "operation_id": "unknown-14",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 133,
+          "operation_id": "unknown-14",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    },
+    {
+      "case": "unknown-15",
+      "expected": "Unknown",
+      "events": [
+        {
+          "sequence": 141,
+          "operation_id": "unknown-15",
+          "kind": "Request received",
+          "detail": "Outbound request accepted for processing."
+        },
+        {
+          "sequence": 143,
+          "operation_id": "unknown-15",
+          "kind": "Gateway timeout",
+          "detail": "Client did not receive confirmation."
+        }
+      ],
+      "baseline": "Unknown",
+      "evidence_rules": "Unknown",
+      "citations": []
+    }
+  ]
+}

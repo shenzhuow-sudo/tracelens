@@ -11,7 +11,7 @@ header{color:#8bdcce;font-weight:750;letter-spacing:.08em} h1{font-size:clamp(2r
 p{color:#bac7db;line-height:1.6} section{background:#192232;border:1px solid #354359;border-radius:16px;padding:24px;margin-top:20px}
 h2{margin-top:0} button{font:inherit;font-weight:650;border:1px solid #81dac7;padding:10px 14px;border-radius:8px;background:#91e5d3;color:#102522;cursor:pointer;margin:4px 6px 4px 0}
 button+button{background:transparent;color:#a7ecde} button:disabled{opacity:.5;cursor:default}
-code{overflow-wrap:anywhere;color:#aedafd} li{padding:.5rem;line-height:1.5} strong{color:#a0e6d8}
+input{font:inherit;padding:10px;border-radius:8px;border:1px solid #657493;background:#10141e;color:inherit;max-width:100%;box-sizing:border-box} a{color:#aedafd} code{overflow-wrap:anywhere;color:#aedafd} li{padding:.5rem;line-height:1.5} strong{color:#a0e6d8}
 </style>
 </head>
 <body>
@@ -19,6 +19,19 @@ code{overflow-wrap:anywhere;color:#aedafd} li{padding:.5rem;line-height:1.5} str
 <header>TRACELENS</header>
 <h1>Outbound incident investigation</h1>
 <p>Simulate a gateway timeout after a one-unit stock deduction. Inspect what committed and compare the result of replaying the same request.</p>
+<section>
+<h2>Investigate a reported failure</h2>
+<form id="lookup">
+<label for="incident-id">Request ID</label>
+<input id="incident-id" required maxlength="80" pattern="[A-Za-z0-9-]+" placeholder="Enter an ID from the incident list">
+<button>Find evidence</button>
+</form>
+<p id="finding" role="status">Select a recent incident or look up a request ID.</p>
+<ol id="received"></ol>
+<h3>Recent incidents</h3>
+<button id="refresh" type="button">Refresh incidents</button>
+<ul id="incidents"></ul>
+</section>
 <section>
 <h2>Run a simulation</h2>
 <button id="start">Simulate post-commit timeout</button>
@@ -34,6 +47,61 @@ code{overflow-wrap:anywhere;color:#aedafd} li{padding:.5rem;line-height:1.5} str
 </section>
 </main>
 <script>
+const lookup = document.querySelector('#lookup');
+const incidentInput = document.querySelector('#incident-id');
+const finding = document.querySelector('#finding');
+
+async function investigate(key) {
+  incidentInput.value = key;
+  try {
+    const response = await fetch('/api/incidents/' + encodeURIComponent(key));
+    if (!response.ok) throw new Error('Could not load investigation evidence.');
+    const data = await response.json();
+    finding.textContent = data.status + ' · ' + data.advice + ' ';
+    document.querySelector('#received').replaceChildren(...data.events.map(event => {
+      const item = document.createElement('li');
+      item.id = 'event-' + event.sequence;
+      item.textContent = '#' + event.sequence + ' · ' + event.kind + ' · ' + event.detail;
+      return item;
+    }));
+    for (const sequence of data.evidence) {
+      const link = document.createElement('a');
+      link.href = '#event-' + sequence;
+      link.textContent = 'Evidence #' + sequence;
+      finding.append(link, ' ');
+    }
+  } catch (error) {
+    finding.textContent = error.message;
+    document.querySelector('#received').replaceChildren();
+  }
+}
+
+async function refreshIncidents() {
+  const list = document.querySelector('#incidents');
+  try {
+    const response = await fetch('/api/incidents');
+    if (!response.ok) throw new Error('Could not load recent incidents.');
+    const keys = await response.json();
+    list.replaceChildren(...keys.map(key => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.textContent = key;
+      button.onclick = () => investigate(key);
+      item.append(button);
+      return item;
+    }));
+    if (!keys.length) list.textContent = 'No failures have been collected yet.';
+  } catch (error) {
+    list.textContent = error.message;
+  }
+}
+
+lookup.onsubmit = event => {
+  event.preventDefault();
+  investigate(incidentInput.value);
+};
+document.querySelector('#refresh').onclick = refreshIncidents;
+refreshIncidents();
 const start = document.querySelector('#start');
 const retry = document.querySelector('#retry');
 const result = document.querySelector('#result');
@@ -75,9 +143,10 @@ async function submit(simulateTimeout) {
     const data = await response.json();
     canReplay = response.status === 504 || data.replayed === true;
     result.textContent = data.replayed
-      ? 'HTTP 200 · Replayed the original result.'
+      ? 'HTTP ' + response.status + ' · Replayed the original result.' + (data.error ? ' ' + data.error : '')
       : 'HTTP ' + response.status + ' · ' + (data.error || 'Request completed.');
     await inspect(id);
+    incidentInput.value = id;
   } catch (error) {
     result.textContent = error.message;
   } finally {
