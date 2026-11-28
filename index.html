@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLens · Incident investigation</title>
+<style>
+:root{color-scheme:dark;font:100% system-ui,sans-serif;background:#10141e;color:#edf2fa}
+body{margin:0} main{max-width:920px;margin:auto;padding:clamp(20px,6vw,64px) 20px}
+header{color:#8bdcce;font-weight:750;letter-spacing:.08em} h1{font-size:clamp(2rem,5vw,3.5rem);margin:.35em 0}
+p{color:#bac7db;line-height:1.6} section{background:#192232;border:1px solid #354359;border-radius:16px;padding:24px;margin-top:20px}
+h2{margin-top:0} button{font:inherit;font-weight:650;border:1px solid #81dac7;padding:10px 14px;border-radius:8px;background:#91e5d3;color:#102522;cursor:pointer;margin:4px 6px 4px 0}
+button+button{background:transparent;color:#a7ecde} button:disabled{opacity:.5;cursor:default}
+code{overflow-wrap:anywhere;color:#aedafd} li{padding:.5rem;line-height:1.5} strong{color:#a0e6d8}
+</style>
+</head>
+<body>
+<main>
+<header>TRACELENS</header>
+<h1>Outbound incident investigation</h1>
+<p>Simulate a gateway timeout after a one-unit stock deduction. Inspect what committed and compare the result of replaying the same request.</p>
+<section>
+<h2>Run a simulation</h2>
+<button id="start">Simulate post-commit timeout</button>
+<button id="retry" disabled>Replay same request</button>
+<p id="result" role="status">Ready to start.</p>
+<p>Request ID: <code id="request">—</code></p>
+</section>
+<section>
+<h2>Transaction evidence</h2>
+<p id="stock">Current stock: —</p>
+<p id="diagnosis">Run a simulation to see the commit status.</p>
+<ol id="events"></ol>
+</section>
+</main>
+<script>
+const start = document.querySelector('#start');
+const retry = document.querySelector('#retry');
+const result = document.querySelector('#result');
+let id = null;
+let canReplay = false;
+
+async function inspect(key) {
+  const response = await fetch('/api/operations/' + key);
+  if (!response.ok) throw new Error('Could not load transaction evidence.');
+  const data = await response.json();
+  document.querySelector('#stock').textContent = 'Current stock: ' + data.stock + ' units';
+  document.querySelector('#diagnosis').textContent = !id
+    ? 'Run a simulation to see the commit status.'
+    : data.committed
+      ? 'Committed. The original request already deducted stock.'
+      : 'No committed deduction found for this request.';
+  document.querySelector('#events').replaceChildren(...data.events.map(event => {
+    const item = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = event.kind;
+    item.append(title, ' · ' + event.detail);
+    return item;
+  }));
+}
+
+async function submit(simulateTimeout) {
+  start.disabled = retry.disabled = true;
+  try {
+    if (simulateTimeout) {
+      id = crypto.randomUUID();
+      canReplay = false;
+      document.querySelector('#request').textContent = id;
+    }
+    const response = await fetch('/api/outbound', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id, quantity: 1, simulateTimeout})
+    });
+    const data = await response.json();
+    canReplay = response.status === 504 || data.replayed === true;
+    result.textContent = data.replayed
+      ? 'HTTP 200 · Replayed the original result.'
+      : 'HTTP ' + response.status + ' · ' + (data.error || 'Request completed.');
+    await inspect(id);
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    start.disabled = false;
+    retry.disabled = !canReplay;
+  }
+}
+start.onclick = () => submit(true);
+retry.onclick = () => submit(false);
+inspect('initial').catch(error => { result.textContent = error.message; });
+</script>
+</body>
+</html>
