@@ -28,6 +28,10 @@ input{font:inherit;padding:10px;border-radius:8px;border:1px solid #657493;backg
 </form>
 <p id="finding" role="status">Select a recent incident or look up a request ID.</p>
 <ol id="received"></ol>
+<h3>Read-only explanation</h3>
+<button id="explain" type="button" disabled>Explain evidence</button>
+<p id="explanation" role="status">Find an incident first. Explanations cannot change inventory.</p>
+<div id="citations"></div>
 <h3>Recent incidents</h3>
 <button id="refresh" type="button">Refresh incidents</button>
 <ul id="incidents"></ul>
@@ -51,12 +55,49 @@ const lookup = document.querySelector('#lookup');
 const incidentInput = document.querySelector('#incident-id');
 const finding = document.querySelector('#finding');
 
+let selectedIncident = null;
+let lookupVersion = 0;
+const explainButton = document.querySelector('#explain');
+const explanation = document.querySelector('#explanation');
+const citations = document.querySelector('#citations');
+explainButton.onclick = async () => {
+  const key = selectedIncident, version = lookupVersion;
+  if (!key) return;
+  explainButton.disabled = true;
+  explanation.textContent = 'Reading evidence…';
+  citations.replaceChildren();
+  try {
+    const response = await fetch('/api/explanations/' + encodeURIComponent(key));
+    if (!response.ok) throw new Error('Evidence unavailable. Please try again.');
+    const data = await response.json();
+    if (version !== lookupVersion) return;
+    explanation.textContent = data.explanation + ' ' + data.note;
+    for (const sequence of data.citations) {
+      const link = document.createElement('a');
+      link.href = '#event-' + sequence;
+      link.textContent = 'Evidence #' + sequence;
+      citations.append(link, ' ');
+    }
+  } catch (error) {
+    if (version === lookupVersion) explanation.textContent = error.message;
+  } finally {
+    if (version === lookupVersion) explainButton.disabled = false;
+  }
+};
 async function investigate(key) {
+  const version = ++lookupVersion;
+  selectedIncident = null;
+  explainButton.disabled = true;
+  explanation.textContent = 'Find evidence before requesting an explanation.';
+  citations.replaceChildren();
   incidentInput.value = key;
   try {
     const response = await fetch('/api/incidents/' + encodeURIComponent(key));
     if (!response.ok) throw new Error('Could not load investigation evidence.');
     const data = await response.json();
+    if (version !== lookupVersion) return;
+    selectedIncident = key;
+    explainButton.disabled = false;
     finding.textContent = data.status + ' · ' + data.advice + ' ';
     document.querySelector('#received').replaceChildren(...data.events.map(event => {
       const item = document.createElement('li');
@@ -71,6 +112,7 @@ async function investigate(key) {
       finding.append(link, ' ');
     }
   } catch (error) {
+    if (version !== lookupVersion) return;
     finding.textContent = error.message;
     document.querySelector('#received').replaceChildren();
   }

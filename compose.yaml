@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    command: ["python", "server.py", "--host", "0.0.0.0", "--data-dir", "/data", "--collector", "http://collector:8767"]
+    volumes:
+      - inventory:/data
+    environment:
+      TRACELENS_MODEL: ${TRACELENS_MODEL:-}
+      TRACELENS_OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      collector:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/incidents', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  collector:
+    build: .
+    command: ["python", "collector.py", "--host", "0.0.0.0", "--db", "/data/evidence.sqlite3"]
+    volumes:
+      - evidence:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8767/incidents', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  inventory:
+  evidence:

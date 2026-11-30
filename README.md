@@ -76,3 +76,64 @@ The acceptance dataset comprises 10 synthetic log patterns with five variations 
 Run `python3 transaction_checks.py` for SQLite, or use the same PostgreSQL configuration described above. The suite injects a database trigger failure at the commit-event insert, after the stock update and request result insert have been attempted. It checks that all three writes roll back and the same key can subsequently succeed. It also races 200 submissions with two quantities on a single idempotency key. One payload makes a single deduction, 99 matching requests replay it and 100 conflicting requests are rejected. Insufficient-stock responses are also recorded and replayed, including an HTTP 409 status for identical retries.
 
 Run `python3 reconcile.py` against the demonstration source to compare stock to the opening balance minus recorded deductions and check that every committed operation has exactly one deduction event. The checker reads a consistent snapshot and exits nonzero on discrepancies. The acceptance test intentionally introduces a stock discrepancy, a missing event and an orphan event to verify detection.
+
+## GitHub Actions and Docker (added 2026-11-29)
+
+Place this directory's contents at the repository root. `.github/workflows/ci.yml`
+runs on pushes, PRs and manual dispatch: assistant unit tests, transaction checks,
+concurrency/crash benchmark, lost-HTTP-ack integration, and Docker smoke tests.
+A local workflow file does not establish a successful hosted Actions run.
+
+With Docker Desktop/Engine and Compose v2 installed:
+
+```sh
+docker compose up --build -d --wait
+python3 tests/container_smoke.py
+docker compose down
+```
+
+Open http://localhost:8765. The application and independent collector run as
+non-root users with separate persistent volumes. Only the app port is published,
+on localhost. This default stack uses SQLite. `down` preserves data; `down -v`
+deletes demo volumes. The smoke test consumes one stock unit. This is a local
+demo server, not a hardened public deployment.
+
+## Optional read-only model explanation
+
+Find an incident and click **Explain evidence**. Rule-based status and retry
+advice remain authoritative. The model receives only matching terminal events;
+it has no inventory writer, database credentials or executable tools. Responses
+must preserve status and reference allowlisted event IDs. Text is rendered as
+text, not HTML. Citation checks do not prove every generated sentence is true:
+the UI labels explanations as advisory and links their source events.
+
+For an installed model with Ollama already running:
+
+```sh
+TRACELENS_MODEL=qwen2.5:3b python3 server.py
+```
+
+The default endpoint is http://127.0.0.1:11434; override it with
+`TRACELENS_OLLAMA_URL`. For Docker Desktop use
+`TRACELENS_MODEL=qwen2.5:3b docker compose up --build -d --wait`.
+The host model must accept Docker connections via host.docker.internal. On Linux,
+a loopback-only Ollama listener may not be reachable from the container. Do not
+expose an unauthenticated model endpoint publicly.
+
+Missing configuration, unknown outcomes, invalid output or an unavailable model
+produce a labelled rule-based fallback. Requests have a 20-second timeout and
+bounded response size. Existing CLI classifier evaluation numbers do not measure
+this new UI assistant. Its unit tests use mocked responses, not a real model.
+
+Local checks:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 transaction_checks.py
+python3 benchmark.py
+python3 integration.py
+```
+
+Docker and Ollama were not available in the implementation environment. Container
+execution, live-model explanation quality and hosted Actions success remain
+unverified until those environments are run.

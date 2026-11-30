@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Event, Thread
 from delivery import EvidenceStore, deliver
+from assistant import explain
 from collector import CollectorUnavailable, HttpEvidenceStore
 
 ROOT = Path(__file__).resolve().parent
@@ -138,6 +139,12 @@ def handler_for(inventory, receiver=None):
                 self.respond(200, (ROOT / "index.html").read_bytes(), "text/html; charset=utf-8")
             elif receiver and self.path == "/api/incidents":
                 self.read_collector(receiver.incidents)
+            elif receiver and self.path.startswith("/api/explanations/"):
+                key = self.path.rsplit("/", 1)[-1]
+                if not re.fullmatch(r"[a-zA-Z0-9-]{1,80}", key):
+                    self.respond(400, {"error": "Invalid request ID."})
+                else:
+                    self.read_collector(lambda: explain(receiver.inspect(key)))
             elif receiver and self.path.startswith("/api/incidents/"):
                 self.read_collector(receiver.inspect, self.path.rsplit("/", 1)[-1])
             elif self.path.startswith("/api/operations/"):
@@ -189,13 +196,16 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--data-dir", type=Path, default=ROOT)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--collector", help="HTTP URL of the independent evidence collector")
     args = parser.parse_args()
-    inventory = open_inventory(ROOT / "demo.sqlite3")
-    receiver = HttpEvidenceStore(args.collector) if args.collector else EvidenceStore(ROOT / "evidence.sqlite3")
+    args.data_dir.mkdir(parents=True, exist_ok=True)
+    inventory = open_inventory(args.data_dir / "demo.sqlite3")
+    receiver = HttpEvidenceStore(args.collector) if args.collector else EvidenceStore(args.data_dir / "evidence.sqlite3")
     stop = Event()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(inventory, receiver)) as server:
+    with ThreadingHTTPServer((args.host, args.port), handler_for(inventory, receiver)) as server:
         worker = Thread(target=relay, args=(inventory, receiver, stop), daemon=True)
         worker.start()
         print(f"TraceLens listening on http://127.0.0.1:{args.port}", flush=True)

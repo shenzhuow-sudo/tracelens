@@ -98,11 +98,12 @@ def handler_for(store, drop_first_ack=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--db", default="evidence.sqlite3")
     parser.add_argument("--port", type=int, default=8767)
     parser.add_argument("--drop-first-ack", action="store_true", help="Fault injection for local tests")
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", args.port),
+    with ThreadingHTTPServer((args.host, args.port),
                              handler_for(EvidenceStore(args.db), args.drop_first_ack)) as server:
         print(server.server_port, flush=True)
         server.serve_forever()
